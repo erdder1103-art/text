@@ -3,12 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>聊天室測試網站</title>
+  <title>聊天室入口测试｜官方-广告 / 华-广告</title>
 
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html,
     body {
@@ -27,13 +25,14 @@
       padding: 24px;
       background:
         radial-gradient(circle at top, rgba(255, 204, 66, .18), transparent 38%),
+        radial-gradient(circle at bottom right, rgba(255, 204, 66, .08), transparent 35%),
         linear-gradient(180deg, #111 0%, #050505 100%);
     }
 
     .page {
       width: 100%;
-      max-width: 430px;
-      min-height: 720px;
+      max-width: 460px;
+      min-height: 760px;
       border-radius: 28px;
       overflow: hidden;
       position: relative;
@@ -43,7 +42,7 @@
     }
 
     .hero {
-      padding: 42px 24px 26px;
+      padding: 38px 24px 24px;
       text-align: center;
       background:
         linear-gradient(135deg, rgba(244,197,66,.95), rgba(158,102,0,.95)),
@@ -63,20 +62,62 @@
 
     h1 {
       margin: 0;
-      font-size: 34px;
-      line-height: 1.12;
+      font-size: 32px;
+      line-height: 1.16;
       font-weight: 1000;
     }
 
     .sub {
       margin: 14px 0 0;
-      font-size: 16px;
+      font-size: 15px;
       line-height: 1.55;
       font-weight: 700;
     }
 
-    .content {
-      padding: 24px;
+    .content { padding: 22px; }
+
+    .entry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .entry {
+      text-decoration: none;
+      color: #fff;
+      border: 1px solid #333;
+      border-radius: 16px;
+      padding: 16px 12px;
+      background: #1e1e1e;
+      display: block;
+      min-height: 112px;
+      transition: transform .12s ease, border-color .12s ease, background .12s ease;
+    }
+
+    .entry:hover {
+      transform: translateY(-1px);
+      border-color: rgba(244, 197, 66, .8);
+      background: #242424;
+    }
+
+    .entry.active {
+      border-color: #f4c542;
+      background: linear-gradient(180deg, rgba(244,197,66,.16), rgba(244,197,66,.05)), #1e1e1e;
+      box-shadow: 0 0 0 2px rgba(244,197,66,.12) inset;
+    }
+
+    .entry-title {
+      color: #ffd45a;
+      font-size: 18px;
+      font-weight: 1000;
+      margin-bottom: 8px;
+    }
+
+    .entry-desc {
+      color: #d7d7d7;
+      font-size: 13px;
+      line-height: 1.45;
     }
 
     .card {
@@ -113,9 +154,7 @@
       box-shadow: 0 10px 28px rgba(244,197,66,.22);
     }
 
-    .cta:active {
-      transform: scale(.98);
-    }
+    .cta:active { transform: scale(.98); }
 
     .note {
       margin-top: 14px;
@@ -133,11 +172,26 @@
       border: 1px dashed #555;
       color: #bbb;
       font-size: 13px;
-      line-height: 1.6;
+      line-height: 1.7;
     }
 
-    .source-box b {
+    .source-box b { color: #ffd45a; }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(244,197,66,.16);
       color: #ffd45a;
+      border: 1px solid rgba(244,197,66,.35);
+      font-weight: 900;
+    }
+
+    @media(max-width:480px) {
+      body { padding: 12px; }
+      .page { min-height: 720px; border-radius: 22px; }
+      .entry-grid { grid-template-columns: 1fr; }
+      h1 { font-size: 29px; }
     }
   </style>
 </head>
@@ -145,55 +199,96 @@
 <body>
   <main class="page">
     <section class="hero">
-      <div class="badge">聊天室測試頁</div>
+      <div class="badge">聊天室双入口测试页</div>
       <h1>领取 10USDT 体验金</h1>
       <p class="sub">
-        點擊下方按鈕，測試是否能正常打開線上客服聊天室。
+        请选择入口测试：官方-广告 / 华-广告。后台应自动分到对应群组。
       </p>
     </section>
 
     <section class="content">
+      <div class="entry-grid">
+        <a class="entry" id="officialEntry" href="?entry=official">
+          <div class="entry-title">官方-广告入口</div>
+          <div class="entry-desc">测试后台来源分类、招呼语、群组推播：官方-广告。</div>
+        </a>
+
+        <a class="entry" id="huaEntry" href="?entry=hua">
+          <div class="entry-title">华-广告入口</div>
+          <div class="entry-desc">测试后台来源分类、招呼语、群组推播：华-广告。</div>
+        </a>
+      </div>
+
       <div class="card">
-        <h2>測試內容</h2>
-        <p>
-          這個頁面會把客戶來源帶入客服後台，方便你確認來源、活動、網址與聊天是否正常。
-        </p>
+        <h2>当前测试入口</h2>
+        <p id="entryText">正在载入入口资料...</p>
       </div>
 
       <button class="cta" type="button" id="openChatBtn">
-        打開客服聊天室
+        打开客服聊天室
       </button>
 
       <div class="note">
-        如果聊天室沒有自動打開，請點右下角聊天泡泡。
+        若要切换入口，请点击上方「官方-广告入口」或「华-广告入口」，页面会重新载入并建立对应来源。
       </div>
 
       <div class="source-box">
-        <b>測試來源：</b>聊天室測試網站<br>
-        <b>分類：</b>廣告A<br>
-        <b>活動：</b>測試-注册送10USDT
+        <b>测试来源：</b><span id="sourceTitleText">-</span><br>
+        <b>分类：</b><span class="tag" id="sourceGroupText">-</span><br>
+        <b>活动：</b><span id="sourceLabelText">-</span>
       </div>
     </section>
   </main>
 
-  <!-- 客服聊天室 widget -->
-  <script
-    src="https://customer-chat-system-production.up.railway.app/widget.js?v=20260507test"
-    data-site="test-page"
-    data-title="聊天室測試網站"
-    data-campaign="廣告A"
-    data-source-group="廣告A"
-    data-source-label="测试-注册送10USDT"
-    data-auto-open="false"
-    data-open-delay="300">
-  </script>
-
   <script>
+    const CHAT_BASE = "https://customer-chat-system-production.up.railway.app";
+    const params = new URLSearchParams(location.search);
+    const entry = params.get("entry") === "hua" ? "hua" : "official";
+
+    const entryConfig = {
+      official: {
+        site: "test-official-ad",
+        title: "官方-广告测试入口",
+        campaign: "官方-广告",
+        group: "官方-广告",
+        label: "官方-注册送10USDT",
+        text: "当前为「官方-广告」入口。客户对话应出现在后台的【官方-广告】分类，群组推播选择官方-广告时应能推送到此客户。"
+      },
+      hua: {
+        site: "test-hua-ad",
+        title: "华-广告测试入口",
+        campaign: "华-广告",
+        group: "华-广告",
+        label: "华-注册送10USDT",
+        text: "当前为「华-广告」入口。客户对话应出现在后台的【华-广告】分类，群组推播选择华-广告时应能推送到此客户。"
+      }
+    };
+
+    const cfg = entryConfig[entry];
+
+    document.getElementById("officialEntry").classList.toggle("active", entry === "official");
+    document.getElementById("huaEntry").classList.toggle("active", entry === "hua");
+    document.getElementById("entryText").textContent = cfg.text;
+    document.getElementById("sourceTitleText").textContent = cfg.title;
+    document.getElementById("sourceGroupText").textContent = cfg.group;
+    document.getElementById("sourceLabelText").textContent = cfg.label;
+
+    const widget = document.createElement("script");
+    widget.src = CHAT_BASE + "/widget.js?v=20260507-v125-test-" + entry;
+    widget.setAttribute("data-site", cfg.site);
+    widget.setAttribute("data-title", cfg.title);
+    widget.setAttribute("data-campaign", cfg.campaign);
+    widget.setAttribute("data-source-group", cfg.group);
+    widget.setAttribute("data-source-label", cfg.label);
+    widget.setAttribute("data-auto-open", "false");
+    widget.setAttribute("data-open-delay", "300");
+    document.body.appendChild(widget);
+
     document.getElementById("openChatBtn").addEventListener("click", function () {
       if (window.CustomerChat && typeof window.CustomerChat.open === "function") {
         window.CustomerChat.open();
       } else {
-        alert("聊天室尚未載入完成，請稍等 1 秒後再點一次。");
+        alert("聊天室尚未载入完成，请稍等 1 秒后再点一次。");
       }
     });
   </script>
